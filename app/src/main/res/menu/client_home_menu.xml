@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/menu_cart"
+        android:title="Mi Carrito"
+        android:icon="@drawable/ic_shopping_cart"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/menu_order_history"
+        android:title="Mi Historial"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_logout"
+        android:title="Cerrar Sesión"
+        app:showAsAction="never" />
+
+</menu>
