@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.mangelos.mangelos.databinding.ActivityAdminMainBinding
 import com.mangelos.mangelos.models.Product
 import com.mangelos.mangelos.network.RetrofitClient
+import com.mangelos.mangelos.utils.SessionManager
 import kotlinx.coroutines.launch
 
 class AdminMainActivity : AppCompatActivity() {
@@ -24,6 +25,8 @@ class AdminMainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityAdminMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        setSupportActionBar(binding.toolbar) // Configurar la Toolbar
 
         setupRecyclerView()
         setupListeners()
@@ -47,6 +50,13 @@ class AdminMainActivity : AppCompatActivity() {
             }
             R.id.menu_manage_orders -> {
                 startActivity(Intent(this, OrderManagementActivity::class.java))
+                true
+            }
+            R.id.menu_logout -> {
+                SessionManager(this).logout()
+                val intent = Intent(this, LoginActivity::class.java)
+                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                startActivity(intent)
                 true
             }
             else -> super.onOptionsItemSelected(item)

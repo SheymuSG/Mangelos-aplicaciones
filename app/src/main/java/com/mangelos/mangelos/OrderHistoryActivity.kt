@@ -8,18 +8,21 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mangelos.mangelos.databinding.ActivityOrderHistoryBinding
 import com.mangelos.mangelos.network.RetrofitClient
+import com.mangelos.mangelos.utils.SessionManager
 import kotlinx.coroutines.launch
 
 class OrderHistoryActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityOrderHistoryBinding
     private lateinit var adapter: OrderHistoryAdapter
+    private lateinit var sessionManager: SessionManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityOrderHistoryBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        sessionManager = SessionManager(this)
         setupRecyclerView()
         loadOrderHistory()
     }
@@ -32,9 +35,17 @@ class OrderHistoryActivity : AppCompatActivity() {
 
     private fun loadOrderHistory() {
         showLoading(true)
+        val userId = sessionManager.getUserId()
+        if (userId == null) {
+            showError("Error: Sesión no encontrada")
+            showLoading(false)
+            showEmptyView(true)
+            return
+        }
+
         lifecycleScope.launch {
             try {
-                val response = RetrofitClient.getInstance(this@OrderHistoryActivity).getMyOrders()
+                val response = RetrofitClient.getInstance(this@OrderHistoryActivity).getMyOrders(userId)
                 showLoading(false)
                 if (response.isSuccessful && response.body() != null) {
                     val orders = response.body()!!

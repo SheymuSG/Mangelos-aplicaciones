@@ -32,33 +32,47 @@ class CartAdapter(
 
     inner class CartViewHolder(private val binding: ItemCartBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(cartItem: CartItem) {
-            val product = cartItem._product
+            cartItem._product?.let { product ->
+                // Si el producto existe, mostramos sus datos
+                binding.tvProductName.text = product.name
+                binding.tvProductPrice.text = "$${String.format("%.2f", product.price * cartItem.quantity)}"
+                binding.tvQuantity.text = cartItem.quantity.toString()
 
-            binding.tvProductName.text = product.name
-            binding.tvProductPrice.text = "$${String.format("%.2f", product.price * cartItem.quantity)}"
-            binding.tvQuantity.text = cartItem.quantity.toString()
-
-            product.image?.firstOrNull()?.url?.let {
-                Glide.with(itemView.context).load(it).into(binding.ivProductImage)
-            }
-
-            val atMaxStock = cartItem.quantity >= product.stock
-            binding.btnIncreaseQuantity.isEnabled = !atMaxStock
-
-            binding.btnRemoveItem.setOnClickListener {
-                onRemoveClicked(cartItem)
-            }
-            binding.btnIncreaseQuantity.setOnClickListener {
-                if (!atMaxStock) {
-                    onQuantityChanged(cartItem, cartItem.quantity + 1)
-                } else {
-                    Toast.makeText(itemView.context, "No hay más stock disponible", Toast.LENGTH_SHORT).show()
+                product.image?.firstOrNull()?.url?.let {
+                    Glide.with(itemView.context).load(it).into(binding.ivProductImage)
                 }
-            }
-            binding.btnDecreaseQuantity.setOnClickListener {
-                if (cartItem.quantity > 1) {
-                    onQuantityChanged(cartItem, cartItem.quantity - 1)
-                } else {
+
+                val atMaxStock = cartItem.quantity >= product.stock
+                binding.btnIncreaseQuantity.isEnabled = !atMaxStock
+                binding.btnDecreaseQuantity.isEnabled = true
+                binding.btnRemoveItem.isEnabled = true
+
+                binding.btnRemoveItem.setOnClickListener {
+                    onRemoveClicked(cartItem)
+                }
+                binding.btnIncreaseQuantity.setOnClickListener {
+                    if (!atMaxStock) {
+                        onQuantityChanged(cartItem, cartItem.quantity + 1)
+                    } else {
+                        Toast.makeText(itemView.context, "No hay más stock disponible", Toast.LENGTH_SHORT).show()
+                    }
+                }
+                binding.btnDecreaseQuantity.setOnClickListener {
+                    if (cartItem.quantity > 1) {
+                        onQuantityChanged(cartItem, cartItem.quantity - 1)
+                    } else {
+                        onRemoveClicked(cartItem)
+                    }
+                }
+            } ?: run {
+                // Si el producto es nulo, mostramos un estado de error
+                binding.tvProductName.text = "Producto no disponible"
+                binding.tvProductPrice.text = ""
+                binding.tvQuantity.text = ""
+                binding.btnIncreaseQuantity.isEnabled = false
+                binding.btnDecreaseQuantity.isEnabled = false
+                binding.btnRemoveItem.isEnabled = true // Permitir eliminarlo
+                binding.btnRemoveItem.setOnClickListener {
                     onRemoveClicked(cartItem)
                 }
             }

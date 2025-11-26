@@ -12,6 +12,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.mangelos.mangelos.databinding.ActivityProductCreateBinding
+import com.mangelos.mangelos.models.AssociateImagesRequest
 import com.mangelos.mangelos.models.CreateProductRequest
 import com.mangelos.mangelos.models.Product
 import com.mangelos.mangelos.models.ProductImage
@@ -141,7 +142,7 @@ class ProductCreateActivity : AppCompatActivity() {
                 if (imageParts.isNotEmpty()) {
                     val uploadResponse = RetrofitClient.getInstance(this@ProductCreateActivity).uploadImages(imageParts)
                     if (uploadResponse.isSuccessful && uploadResponse.body() != null) {
-                        uploadedImageMetadata = uploadResponse.body()
+                        uploadedImageMetadata = uploadResponse.body()!!.images
                     } else {
                         Toast.makeText(this@ProductCreateActivity, "Error al subir imágenes.", Toast.LENGTH_LONG).show()
                         return@launch
@@ -165,7 +166,8 @@ class ProductCreateActivity : AppCompatActivity() {
                 val savedProduct = productResponse.body()!!
 
                 if (uploadedImageMetadata != null) {
-                    RetrofitClient.getInstance(this@ProductCreateActivity).associateImages(savedProduct.id, uploadedImageMetadata)
+                    val associateRequest = AssociateImagesRequest(product_id = savedProduct.id, images = uploadedImageMetadata)
+                    RetrofitClient.getInstance(this@ProductCreateActivity).associateImages(associateRequest)
                 }
 
                 Toast.makeText(this@ProductCreateActivity, if (isEditMode) "Producto actualizado" else "Producto creado", Toast.LENGTH_LONG).show()

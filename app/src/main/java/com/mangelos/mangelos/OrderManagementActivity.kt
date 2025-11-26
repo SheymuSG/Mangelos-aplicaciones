@@ -38,7 +38,7 @@ class OrderManagementActivity : AppCompatActivity() {
         showLoading(true)
         lifecycleScope.launch {
             try {
-                val response = RetrofitClient.getInstance(this@OrderManagementActivity).getMyOrders()
+                val response = RetrofitClient.getInstance(this@OrderManagementActivity).getAllOrders()
                 showLoading(false)
                 if (response.isSuccessful && response.body() != null) {
                     val activeOrders = response.body()!!

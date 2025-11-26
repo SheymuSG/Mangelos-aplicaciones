@@ -32,10 +32,14 @@ data class Product(
     val image: List<ProductImage>? // Xano devuelve una lista en el campo image
 )
 
-// Xano devuelve metadatos de imagen, nos interesa la URL
 data class ProductImage(
     val url: String
 )
+
+data class UploadResponse(val images: List<ProductImage>)
+
+data class AssociateImagesRequest(val product_id: Int, val images: List<ProductImage>)
+
 
 // --- CARRITO ---
 data class CartRequest( // Para POST /cart/add
@@ -45,8 +49,8 @@ data class CartRequest( // Para POST /cart/add
 
 data class CartItem( // Para la respuesta de GET /cart
     val id: Int, // ID del item del carrito
-    val quantity: Int,
-    val _product: Product // Addon de producto
+    var quantity: Int,
+    val _product: Product? // El producto puede ser nulo
 )
 
 data class UpdateCartQuantityRequest(val quantity: Int)

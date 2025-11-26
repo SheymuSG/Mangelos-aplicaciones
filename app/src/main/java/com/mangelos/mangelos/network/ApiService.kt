@@ -34,16 +34,19 @@ interface ApiService {
     @POST("orders/create")
     suspend fun createOrder(): Response<Order>
 
-    @GET("orders")
-    suspend fun getMyOrders(): Response<List<Order>>
+    @GET("orders") // Para el Admin
+    suspend fun getAllOrders(): Response<List<Order>>
 
-    @PATCH("orders/{id}")
-    suspend fun updateOrderStatus(@Path("id") orderId: Int, @Body status: OrderStatusRequest): Response<Order>
+    @GET("orders/{user_id}") // Para el Cliente
+    suspend fun getMyOrders(@Path("user_id") userId: Int): Response<List<Order>>
+
+    @PATCH("order/{order_id}")
+    suspend fun updateOrderStatus(@Path("order_id") orderId: Int, @Body status: OrderStatusRequest): Response<Order>
 
     // --- GESTIÓN DE PRODUCTOS (CRUD) ---
     @Multipart
-    @POST("upload/attachment")
-    suspend fun uploadImages(@Part imageParts: List<MultipartBody.Part>): Response<List<ProductImage>>
+    @POST("Upload_Product_Images")
+    suspend fun uploadImages(@Part imageParts: List<MultipartBody.Part>): Response<UploadResponse>
 
     @POST("product")
     suspend fun createProduct(@Body request: CreateProductRequest): Response<Product>
@@ -51,14 +54,14 @@ interface ApiService {
     @PATCH("product/{id}")
     suspend fun updateProduct(@Path("id") productId: Int, @Body request: CreateProductRequest): Response<Product>
 
-    @PATCH("product/{id}")
-    suspend fun associateImages(@Path("id") productId: Int, @Body images: List<ProductImage>): Response<Any>
+    @PATCH("Associate_Product_Images")
+    suspend fun associateImages(@Body request: AssociateImagesRequest): Response<Any>
 
     @DELETE("product/{id}")
     suspend fun deleteProduct(@Path("id") productId: Int): Response<Any>
 
     // --- GESTIÓN DE USUARIOS ---
-    @GET("user")
+    @GET("users")
     suspend fun getUsers(): Response<List<User>>
 
     @PATCH("user/{id}")

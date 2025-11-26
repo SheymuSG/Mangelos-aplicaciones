@@ -45,7 +45,7 @@ Esta es una aplicación de comercio electrónico para Android desarrollada como 
     - Modifica la constante `BASE_URL` con la URL de tu API de Xano.
     ```kotlin
     
-    private const val BASE_URL = "https://x8ki-letl-twmt.n7.xano.io/api:p8gz43yf"
+    private const val BASE_URL = "https://x8ki-letl-twmt.n7.xano.io/api:p8gz43yf/"
     ```
 
 3.  **Compilar y Ejecutar:**
@@ -63,5 +63,5 @@ Para probar la aplicación, puedes usar las siguientes credenciales de ejemplo.
   - **Contraseña:** `admin1234`
 
 - **Usuario Cliente:**
-  - **Email:** `cliente@tienda.com`
-  - **Contraseña:** `password123`
+  - **Email:** `admin@tobal.com`
+  - **Contraseña:** `admin1234`

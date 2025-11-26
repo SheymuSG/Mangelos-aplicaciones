@@ -14,4 +14,9 @@
         android:icon="@drawable/ic_manage_orders"
         app:showAsAction="ifRoom" />
 
+    <item
+        android:id="@+id/menu_logout"
+        android:title="Cerrar Sesión"
+        app:showAsAction="never" />
+
 </menu>

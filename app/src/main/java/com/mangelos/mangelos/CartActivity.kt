@@ -134,7 +134,7 @@ class CartActivity : AppCompatActivity() {
     }
 
     private fun updateTotal(items: List<CartItem>) {
-        val total = items.sumOf { it._product.price * it.quantity }
+        val total = items.sumOf { (it._product?.price ?: 0.0) * it.quantity }
         binding.tvTotalAmount.text = "$${String.format("%.2f", total)}"
     }
 
